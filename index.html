@@ -285,6 +285,142 @@
             font-weight: 600;
             color: var(--text-main);
         }
+
+        /* Стили для динамики и расписания */
+        .timeline-chart {
+            display: flex;
+            align-items: flex-end;
+            gap: 8px;
+            height: 200px;
+            padding: 20px 0;
+            border-bottom: 2px solid var(--border);
+        }
+        .timeline-bar {
+            flex: 1;
+            background: linear-gradient(to top, var(--primary), #60a5fa);
+            border-radius: 6px 6px 0 0;
+            position: relative;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            padding-bottom: 8px;
+        }
+        .timeline-bar:hover {
+            opacity: 0.8;
+            transform: translateY(-4px);
+        }
+        .timeline-value {
+            font-size: 12px;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 4px;
+        }
+        .timeline-label {
+            position: absolute;
+            bottom: -24px;
+            font-size: 11px;
+            color: var(--text-sec);
+            white-space: nowrap;
+        }
+
+        .engagement-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 16px;
+            margin-top: 16px;
+        }
+        .engagement-item {
+            background: #f9fafb;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px;
+            text-align: center;
+        }
+        .engagement-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+        .engagement-label {
+            font-size: 12px;
+            color: var(--text-sec);
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
+            margin-top: 16px;
+        }
+        .calendar-header {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
+            margin-bottom: 8px;
+        }
+        .calendar-day-name {
+            text-align: center;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-sec);
+            padding: 8px;
+        }
+        .calendar-day {
+            aspect-ratio: 1;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 8px;
+            font-size: 12px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .calendar-day-number {
+            font-weight: 600;
+            color: var(--text-main);
+        }
+        .calendar-event {
+            font-size: 10px;
+            padding: 2px 4px;
+            border-radius: 3px;
+            margin-top: 2px;
+        }
+        .event-main { background: #d1fae5; color: #065f46; }
+        .event-stream { background: #dbeafe; color: #1e40af; }
+        .event-workshop { background: #fef3c7; color: #92400e; }
+        .event-risk { background: #fee2e2; color: #991b1b; }
+
+        .upcoming-event {
+            background: #f9fafb;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+        .upcoming-event:last-child {
+            margin-bottom: 0;
+        }
+        .event-title {
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+        .event-details {
+            font-size: 13px;
+            color: var(--text-sec);
+        }
+        .event-status {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-top: 8px;
+        }
     </style>
 </head>
 <body>
@@ -413,20 +549,108 @@
         <div class="card">
             <h3>Вовлечённость (по явке)</h3>
             <p style="font-size: 14px; color: var(--text-sec); margin: 0 0 16px;">Насколько активно ходят участники</p>
-            <div class="grid grid-2">
-                <div>
-                    <h4>1-й год</h4>
-                    <div style="font-size: 14px;">1.1: 87.7% → 1.2: 75.9% → 1.3: 69.1% → 1.4: 70.6%</div>
+            <div class="engagement-grid">
+                <div class="engagement-item">
+                    <div class="engagement-value">87.7%</div>
+                    <div class="engagement-label">Встреча 1.1</div>
                 </div>
-                <div>
-                    <h4>2-й год</h4>
-                    <div style="font-size: 14px;">2.1: 77.2% → 2.2: 85.5%</div>
+                <div class="engagement-item">
+                    <div class="engagement-value">75.9%</div>
+                    <div class="engagement-label">Встреча 1.2</div>
+                </div>
+                <div class="engagement-item">
+                    <div class="engagement-value">69.1%</div>
+                    <div class="engagement-label">Встреча 1.3</div>
+                </div>
+                <div class="engagement-item">
+                    <div class="engagement-value">70.6%</div>
+                    <div class="engagement-label">Встреча 1.4</div>
+                </div>
+                <div class="engagement-item">
+                    <div class="engagement-value">77.2%</div>
+                    <div class="engagement-label">Встреча 2.1</div>
+                </div>
+                <div class="engagement-item">
+                    <div class="engagement-value">85.5%</div>
+                    <div class="engagement-label">Встреча 2.2</div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Блок 4: Сравнение встреч -->
+    <!-- Блок 4: Динамика удержания -->
+    <div class="card" style="margin-top: 24px;">
+        <h3>Динамика размера группы (удержание)</h3>
+        <p style="font-size: 14px; color: var(--text-sec); margin: 0 0 16px;">Как меняется численность участников по встречам</p>
+        <div class="timeline-chart">
+            <div class="timeline-bar" style="height: 100%;">
+                <div class="timeline-value">188</div>
+                <div class="timeline-label">1.1</div>
+            </div>
+            <div class="timeline-bar" style="height: 89%;">
+                <div class="timeline-value">167</div>
+                <div class="timeline-label">1.2</div>
+            </div>
+            <div class="timeline-bar" style="height: 82%;">
+                <div class="timeline-value">154</div>
+                <div class="timeline-label">1.3</div>
+            </div>
+            <div class="timeline-bar" style="height: 80%;">
+                <div class="timeline-value">151</div>
+                <div class="timeline-label">1.4</div>
+            </div>
+            <div class="timeline-bar" style="height: 72%; background: linear-gradient(to top, var(--warning), #fbbf24);">
+                <div class="timeline-value">136</div>
+                <div class="timeline-label">2.1</div>
+            </div>
+            <div class="timeline-bar" style="height: 69%; background: linear-gradient(to top, var(--warning), #fbbf24);">
+                <div class="timeline-value">130</div>
+                <div class="timeline-label">2.2</div>
+            </div>
+        </div>
+        <div style="margin-top: 32px; display: flex; gap: 24px; font-size: 13px; color: var(--text-sec);">
+            <div><span class="legend-dot" style="background: var(--primary);"></span> 1-й год обучения</div>
+            <div><span class="legend-dot" style="background: var(--warning);"></span> 2-й год обучения</div>
+        </div>
+    </div>
+
+    <!-- Блок 5: Динамика вовлечённости -->
+    <div class="card" style="margin-top: 24px;">
+        <h3>Динамика посещаемости (вовлечённость)</h3>
+        <p style="font-size: 14px; color: var(--text-sec); margin: 0 0 16px;">Как меняется явка участников по встречам</p>
+        <div class="timeline-chart">
+            <div class="timeline-bar" style="height: 87.7%;">
+                <div class="timeline-value">87.7%</div>
+                <div class="timeline-label">1.1</div>
+            </div>
+            <div class="timeline-bar" style="height: 75.9%;">
+                <div class="timeline-value">75.9%</div>
+                <div class="timeline-label">1.2</div>
+            </div>
+            <div class="timeline-bar" style="height: 69.1%;">
+                <div class="timeline-value">69.1%</div>
+                <div class="timeline-label">1.3</div>
+            </div>
+            <div class="timeline-bar" style="height: 70.6%;">
+                <div class="timeline-value">70.6%</div>
+                <div class="timeline-label">1.4</div>
+            </div>
+            <div class="timeline-bar" style="height: 77.2%; background: linear-gradient(to top, var(--success), #34d399);">
+                <div class="timeline-value">77.2%</div>
+                <div class="timeline-label">2.1</div>
+            </div>
+            <div class="timeline-bar" style="height: 85.5%; background: linear-gradient(to top, var(--success), #34d399);">
+                <div class="timeline-value">85.5%</div>
+                <div class="timeline-label">2.2</div>
+            </div>
+        </div>
+        <div style="margin-top: 32px; display: flex; gap: 24px; font-size: 13px; color: var(--text-sec);">
+            <div><span class="legend-dot" style="background: var(--primary);"></span> 1-й год обучения</div>
+            <div><span class="legend-dot" style="background: var(--success);"></span> 2-й год обучения (рост)</div>
+        </div>
+    </div>
+
+    <!-- Блок 6: Сравнение встреч -->
     <div class="card" style="margin-top: 24px;">
         <h3>Сравнение одинаковых встреч разных лет</h3>
         <p style="font-size: 14px; color: var(--text-sec); margin: 0 0 16px;">Как изменилась программа за год (1.1 vs 2.1, 1.2 vs 2.2)</p>
@@ -496,7 +720,7 @@
         </div>
     </div>
 
-    <!-- Блок 5: Детализация по группам -->
+    <!-- Блок 7: Детализация по группам -->
     <div class="card" style="margin-top: 24px;">
         <h3>Детализация по группам (явка vs размер группы)</h3>
         <div class="table-wrapper">
@@ -586,7 +810,156 @@
         </div>
     </div>
 
-    <!-- Блок 6: Кризис-менеджмент и Стратегия -->
+    <!-- Блок 8: Расписание мероприятий -->
+    <div class="card" style="margin-top: 24px;">
+        <h3>Расписание мероприятий — Декабрь 2026</h3>
+        <p style="font-size: 14px; color: var(--text-sec); margin: 0 0 16px;">Цветовая кодировка: 🟢 Основные | 🔵 Эфиры | 🟡 Воркшопы | 🔴 Проблемные</p>
+        
+        <div class="calendar-header">
+            <div class="calendar-day-name">Пн</div>
+            <div class="calendar-day-name">Вт</div>
+            <div class="calendar-day-name">Ср</div>
+            <div class="calendar-day-name">Чт</div>
+            <div class="calendar-day-name">Пт</div>
+            <div class="calendar-day-name">Сб</div>
+            <div class="calendar-day-name">Вс</div>
+        </div>
+        
+        <div class="calendar-grid">
+            <div class="calendar-day">
+                <div class="calendar-day-number">1</div>
+            </div>
+            <div class="calendar-day">
+                <div class="calendar-day-number">2</div>
+            </div>
+            <div class="calendar-day">
+                <div class="calendar-day-number">3</div>
+            </div>
+            <div class="calendar-day">
+                <div class="calendar-day-number">4</div>
+                <div class="calendar-event event-main">Гр.1: 1.4</div>
+            </div>
+            <div class="calendar-day">
+                <div class="calendar-day-number">5</div>
+            </div>
+            <div class="calendar-day">
+                <div class="calendar-day-number">6</div>
+            </div>
+            <div class="calendar-day">
+                <div class="calendar-day-number">7</div>
+            </div>
+            <div class="calendar-day">
+                <div class="calendar-day-number">8</div>
+                <div class="calendar-event event-stream">Эфир: IT</div>
+            </div>
+            <div class="calendar-day">
+                <div class="calendar-day-number">9</div>
+            </div>
+            <div class="calendar-day">
+                <div class="calendar-day-number">10</div>
+                <div class="calendar-event event-main">Гр.2: 1.4</div>
+            </div>
+            <div class="calendar-day">
+                <div class="calendar-day-number">11</div>
+            </div>
+            <div class="calendar-day">
+                <div class="calendar-day-number">12</div>
+                <div class="calendar-event event-workshop">Воркшоп</div>
+            </div>
+            <div class="calendar-day">
+                <div class="calendar-day-number">13</div>
+            </div>
+            <div class="calendar-day">
+                <div class="calendar-day-number">14</div>
+            </div>
+            <div class="calendar-day">
+                <div class="calendar-day-number">15</div>
+                <div class="calendar-event event-main">Гр.3: 1.4</div>
+            </div>
+            <div class="calendar-day">
+                <div class="calendar-day-number">16</div>
+            </div>
+            <div class="calendar-day">
+                <div class="calendar-day-number">17</div>
+                <div class="calendar-event event-stream">Эфир: Design</div>
+            </div>
+            <div class="calendar-day">
+                <div class="calendar-day-number">18</div>
+            </div>
+            <div class="calendar-day">
+                <div class="calendar-day-number">19</div>
+            </div>
+            <div class="calendar-day">
+                <div class="calendar-day-number">20</div>
+            </div>
+            <div class="calendar-day">
+                <div class="calendar-day-number">21</div>
+                <div class="calendar-event event-main">Гр.4: 1.4</div>
+                <div class="calendar-event event-risk">⚠</div>
+            </div>
+            <div class="calendar-day">
+                <div class="calendar-day-number">22</div>
+            </div>
+            <div class="calendar-day">
+                <div class="calendar-day-number">23</div>
+                <div class="calendar-event event-workshop">Воркшоп 2</div>
+            </div>
+            <div class="calendar-day">
+                <div class="calendar-day-number">24</div>
+                <div class="calendar-event event-main">Гр.5: 1.4</div>
+            </div>
+            <div class="calendar-day">
+                <div class="calendar-day-number">25</div>
+            </div>
+            <div class="calendar-day">
+                <div class="calendar-day-number">26</div>
+            </div>
+            <div class="calendar-day">
+                <div class="calendar-day-number">27</div>
+            </div>
+            <div class="calendar-day">
+                <div class="calendar-day-number">28</div>
+                <div class="calendar-event event-main">Гр.6: 1.4</div>
+                <div class="calendar-event event-risk">⚠</div>
+            </div>
+            <div class="calendar-day">
+                <div class="calendar-day-number">29</div>
+            </div>
+            <div class="calendar-day">
+                <div class="calendar-day-number">30</div>
+                <div class="calendar-event event-stream">Эфир: Analytics</div>
+            </div>
+            <div class="calendar-day">
+                <div class="calendar-day-number">31</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Блок 9: Ближайшие мероприятия -->
+    <div class="card" style="margin-top: 24px;">
+        <h3>Ближайшие мероприятия</h3>
+        <p style="font-size: 14px; color: var(--text-sec); margin: 0 0 16px;">Предстоящие встречи и события</p>
+        
+        <div class="upcoming-event">
+            <div class="event-title">Группа 5: Встреча 1.4</div>
+            <div class="event-details">Сегодня, 18:00 | Куратор: Дмитрий Смирнов</div>
+            <div class="event-status badge-green">Подтверждено</div>
+        </div>
+        
+        <div class="upcoming-event">
+            <div class="event-title">Эфир: Аналитика данных</div>
+            <div class="event-details">30 декабря, 19:00 | Регистрация: 45/60</div>
+            <div class="event-status badge-yellow">75% регистрация</div>
+        </div>
+        
+        <div class="upcoming-event">
+            <div class="event-title">Группа 6: Встреча 1.4</div>
+            <div class="event-details">28 декабря, 17:00 | Куратор: Ольга Новикова</div>
+            <div class="event-status badge-green">Подтверждено</div>
+        </div>
+    </div>
+
+    <!-- Блок 10: Кризис-менеджмент и Стратегия -->
     <div class="grid grid-2" style="margin-top: 24px;">
         <div class="card">
             <h3>Кризис-менеджмент</h3>
@@ -644,7 +1017,7 @@
         </div>
     </div>
 
-    <!-- Блок 7: Юнит-экономика -->
+    <!-- Блок 11: Юнит-экономика -->
     <div class="card" style="margin-top: 24px;">
         <h3>Юнит-экономика проекта</h3>
         <p style="font-size: 14px; color: var(--text-sec); margin: 0 0 16px;">Адаптировано под АНО «Поколение» · Данные на 2026 год · Юнит = 1 выпускник программы</p>
@@ -755,7 +1128,7 @@
         </div>
     </div>
 
-    <!-- Блок 8: Ресурсы -->
+    <!-- Блок 12: Ресурсы -->
     <div class="card" style="margin-top: 24px;">
         <h3>Ресурсы проекта</h3>
         <p style="font-size: 14px; color: var(--text-sec); margin: 0 0 16px;">Финансовые, человеческие и инфраструктурные ресурсы</p>
@@ -904,7 +1277,7 @@
         <div class="card">
             <h3>Качество данных</h3>
             <div style="font-size: 14px;">
-                <p><b>Свежесть:</b> Синхронизация 2 ч назад</p>
+                <p><b>Обновление:</b> Синхронизация 2 ч назад</p>
                 <p><b>Полнота:</b> Посещаемость 100%, Опросы 90.3%</p>
             </div>
         </div>
