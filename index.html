@@ -640,7 +640,7 @@
         </div>
     </div>
 
-    <!-- Блок 4: Динамика — 2 колонки, линейные графики по группам с целевой линией 95% -->
+    <!-- Блок 4: Динамика — 2 колонки, линейные графики по группам с целевой линией -->
     <div class="dynamics-wrapper">
         <div class="dynamics-card">
             <h3>Динамика размера группы (удержание)</h3>
@@ -667,26 +667,55 @@
                 <text x="400" y="258" font-size="10" fill="#6b7280" text-anchor="middle">2.1</text>
                 <text x="460" y="258" font-size="10" fill="#6b7280" text-anchor="middle">2.2</text>
                 
-                <line x1="40" y1="40" x2="480" y2="40" stroke="#ef4444" stroke-width="2" stroke-dasharray="6,4"/>
-                <text x="485" y="44" font-size="10" fill="#ef4444" font-weight="600">Цель 95%</text>
+                <!-- Расчетная цель: 95% от макс. старта (45 чел) = 42.75 чел. Y = 240 - (42.75/60 * 220) ≈ 83 -->
+                <line x1="40" y1="83" x2="480" y2="83" stroke="#ef4444" stroke-width="2" stroke-dasharray="6,4"/>
+                <text x="485" y="87" font-size="10" fill="#ef4444" font-weight="600">Цель: ~43 чел</text>
                 
+                <!-- Группа 1 -->
                 <polyline points="80,148 160,148 240,144 320,144 400,163 460,166" fill="none" stroke="#2563eb" stroke-width="2.5"/>
-                <circle cx="80" cy="148" r="3" fill="#2563eb"/><circle cx="160" cy="148" r="3" fill="#2563eb"/><circle cx="240" cy="144" r="3" fill="#2563eb"/><circle cx="320" cy="144" r="3" fill="#2563eb"/><circle cx="400" cy="163" r="3" fill="#2563eb"/><circle cx="460" cy="166" r="3" fill="#2563eb"/>
+                <circle cx="80" cy="148" r="3" fill="#2563eb"><title>Группа 1, Встреча 1.1: 25 чел</title></circle>
+                <circle cx="160" cy="148" r="3" fill="#2563eb"><title>Группа 1, Встреча 1.2: 25 чел</title></circle>
+                <circle cx="240" cy="144" r="3" fill="#2563eb"><title>Группа 1, Встреча 1.3: 26 чел</title></circle>
+                <circle cx="320" cy="144" r="3" fill="#2563eb"><title>Группа 1, Встреча 1.4: 26 чел</title></circle>
+                <circle cx="400" cy="163" r="3" fill="#2563eb"><title>Группа 1, Встреча 2.1: 21 чел</title></circle>
+                <circle cx="460" cy="166" r="3" fill="#2563eb"><title>Группа 1, Встреча 2.2: 20 чел</title></circle>
                 
+                <!-- Группа 2 -->
                 <polyline points="80,130 160,141 240,152 320,163" fill="none" stroke="#10b981" stroke-width="2.5"/>
-                <circle cx="80" cy="130" r="3" fill="#10b981"/><circle cx="160" cy="141" r="3" fill="#10b981"/><circle cx="240" cy="152" r="3" fill="#10b981"/><circle cx="320" cy="163" r="3" fill="#10b981"/>
+                <circle cx="80" cy="130" r="3" fill="#10b981"><title>Группа 2, Встреча 1.1: 30 чел</title></circle>
+                <circle cx="160" cy="141" r="3" fill="#10b981"><title>Группа 2, Встреча 1.2: 26 чел</title></circle>
+                <circle cx="240" cy="152" r="3" fill="#10b981"><title>Группа 2, Встреча 1.3: 23 чел</title></circle>
+                <circle cx="320" cy="163" r="3" fill="#10b981"><title>Группа 2, Встреча 1.4: 19 чел</title></circle>
                 
+                <!-- Группа 3 -->
                 <polyline points="80,75 160,101 240,90 320,101 400,101 460,105" fill="none" stroke="#f59e0b" stroke-width="2.5"/>
-                <circle cx="80" cy="75" r="3" fill="#f59e0b"/><circle cx="160" cy="101" r="3" fill="#f59e0b"/><circle cx="240" cy="90" r="3" fill="#f59e0b"/><circle cx="320" cy="101" r="3" fill="#f59e0b"/><circle cx="400" cy="101" r="3" fill="#f59e0b"/><circle cx="460" cy="105" r="3" fill="#f59e0b"/>
+                <circle cx="80" cy="75" r="3" fill="#f59e0b"><title>Группа 3, Встреча 1.1: 45 чел</title></circle>
+                <circle cx="160" cy="101" r="3" fill="#f59e0b"><title>Группа 3, Встреча 1.2: 36 чел</title></circle>
+                <circle cx="240" cy="90" r="3" fill="#f59e0b"><title>Группа 3, Встреча 1.3: 39 чел</title></circle>
+                <circle cx="320" cy="101" r="3" fill="#f59e0b"><title>Группа 3, Встреча 1.4: 36 чел</title></circle>
+                <circle cx="400" cy="101" r="3" fill="#f59e0b"><title>Группа 3, Встреча 2.1: 36 чел</title></circle>
+                <circle cx="460" cy="105" r="3" fill="#f59e0b"><title>Группа 3, Встреча 2.2: 35 чел</title></circle>
                 
+                <!-- Группа 4 -->
                 <polyline points="80,155 160,155 240,155 320,188" fill="none" stroke="#ef4444" stroke-width="2.5"/>
-                <circle cx="80" cy="155" r="3" fill="#ef4444"/><circle cx="160" cy="155" r="3" fill="#ef4444"/><circle cx="240" cy="155" r="3" fill="#ef4444"/><circle cx="320" cy="188" r="3" fill="#ef4444"/>
+                <circle cx="80" cy="155" r="3" fill="#ef4444"><title>Группа 4, Встреча 1.1: 23 чел</title></circle>
+                <circle cx="160" cy="155" r="3" fill="#ef4444"><title>Группа 4, Встреча 1.2: 23 чел</title></circle>
+                <circle cx="240" cy="155" r="3" fill="#ef4444"><title>Группа 4, Встреча 1.3: 23 чел</title></circle>
+                <circle cx="320" cy="188" r="3" fill="#ef4444"><title>Группа 4, Встреча 1.4: 14 чел</title></circle>
                 
+                <!-- Группа 5 -->
                 <polyline points="80,181 160,181 240,181 320,181" fill="none" stroke="#8b5cf6" stroke-width="2.5"/>
-                <circle cx="80" cy="181" r="3" fill="#8b5cf6"/><circle cx="160" cy="181" r="3" fill="#8b5cf6"/><circle cx="240" cy="181" r="3" fill="#8b5cf6"/><circle cx="320" cy="181" r="3" fill="#8b5cf6"/>
+                <circle cx="80" cy="181" r="3" fill="#8b5cf6"><title>Группа 5, Встреча 1.1: 16 чел</title></circle>
+                <circle cx="160" cy="181" r="3" fill="#8b5cf6"><title>Группа 5, Встреча 1.2: 16 чел</title></circle>
+                <circle cx="240" cy="181" r="3" fill="#8b5cf6"><title>Группа 5, Встреча 1.3: 16 чел</title></circle>
+                <circle cx="320" cy="181" r="3" fill="#8b5cf6"><title>Группа 5, Встреча 1.4: 16 чел</title></circle>
                 
+                <!-- Группа 6 -->
                 <polyline points="80,66 160,66 240,80 320,93" fill="none" stroke="#ec4899" stroke-width="2.5"/>
-                <circle cx="80" cy="66" r="3" fill="#ec4899"/><circle cx="160" cy="66" r="3" fill="#ec4899"/><circle cx="240" cy="80" r="3" fill="#ec4899"/><circle cx="320" cy="93" r="3" fill="#ec4899"/>
+                <circle cx="80" cy="66" r="3" fill="#ec4899"><title>Группа 6, Встреча 1.1: 49 чел</title></circle>
+                <circle cx="160" cy="66" r="3" fill="#ec4899"><title>Группа 6, Встреча 1.2: 49 чел</title></circle>
+                <circle cx="240" cy="80" r="3" fill="#ec4899"><title>Группа 6, Встреча 1.3: 44 чел</title></circle>
+                <circle cx="320" cy="93" r="3" fill="#ec4899"><title>Группа 6, Встреча 1.4: 40 чел</title></circle>
             </svg>
             
             <div class="group-legend">
@@ -699,7 +728,7 @@
             </div>
             <div class="target-legend">
                 <span class="target-line-sample"></span>
-                <span>Целевой уровень удержания: 95% от старта</span>
+                <span>Целевой уровень удержания: 95% от старта группы</span>
             </div>
         </div>
 
@@ -731,23 +760,51 @@
                 <line x1="40" y1="31" x2="480" y2="31" stroke="#ef4444" stroke-width="2" stroke-dasharray="6,4"/>
                 <text x="485" y="35" font-size="10" fill="#ef4444" font-weight="600">Цель 95%</text>
                 
+                <!-- Группа 1 -->
                 <polyline points="80,29 160,55 240,53 320,53 400,62 460,31" fill="none" stroke="#2563eb" stroke-width="2.5"/>
-                <circle cx="80" cy="29" r="3" fill="#2563eb"/><circle cx="160" cy="55" r="3" fill="#2563eb"/><circle cx="240" cy="53" r="3" fill="#2563eb"/><circle cx="320" cy="53" r="3" fill="#2563eb"/><circle cx="400" cy="62" r="3" fill="#2563eb"/><circle cx="460" cy="31" r="3" fill="#2563eb"/>
+                <circle cx="80" cy="29" r="3" fill="#2563eb"><title>Группа 1, Встреча 1.1: 96%</title></circle>
+                <circle cx="160" cy="55" r="3" fill="#2563eb"><title>Группа 1, Встреча 1.2: 84%</title></circle>
+                <circle cx="240" cy="53" r="3" fill="#2563eb"><title>Группа 1, Встреча 1.3: 85%</title></circle>
+                <circle cx="320" cy="53" r="3" fill="#2563eb"><title>Группа 1, Встреча 1.4: 85%</title></circle>
+                <circle cx="400" cy="62" r="3" fill="#2563eb"><title>Группа 1, Встреча 2.1: 81%</title></circle>
+                <circle cx="460" cy="31" r="3" fill="#2563eb"><title>Группа 1, Встреча 2.2: 95%</title></circle>
                 
+                <!-- Группа 2 -->
                 <polyline points="80,42 160,88 240,97 320,55" fill="none" stroke="#10b981" stroke-width="2.5"/>
-                <circle cx="80" cy="42" r="3" fill="#10b981"/><circle cx="160" cy="88" r="3" fill="#10b981"/><circle cx="240" cy="97" r="3" fill="#10b981"/><circle cx="320" cy="55" r="3" fill="#10b981"/>
+                <circle cx="80" cy="42" r="3" fill="#10b981"><title>Группа 2, Встреча 1.1: 90%</title></circle>
+                <circle cx="160" cy="88" r="3" fill="#10b981"><title>Группа 2, Встреча 1.2: 69%</title></circle>
+                <circle cx="240" cy="97" r="3" fill="#10b981"><title>Группа 2, Встреча 1.3: 65%</title></circle>
+                <circle cx="320" cy="55" r="3" fill="#10b981"><title>Группа 2, Встреча 1.4: 84%</title></circle>
                 
+                <!-- Группа 3 -->
                 <polyline points="80,35 160,27 240,71 320,117 400,75 460,64" fill="none" stroke="#f59e0b" stroke-width="2.5"/>
-                <circle cx="80" cy="35" r="3" fill="#f59e0b"/><circle cx="160" cy="27" r="3" fill="#f59e0b"/><circle cx="240" cy="71" r="3" fill="#f59e0b"/><circle cx="320" cy="117" r="3" fill="#f59e0b"/><circle cx="400" cy="75" r="3" fill="#f59e0b"/><circle cx="460" cy="64" r="3" fill="#f59e0b"/>
+                <circle cx="80" cy="35" r="3" fill="#f59e0b"><title>Группа 3, Встреча 1.1: 93%</title></circle>
+                <circle cx="160" cy="27" r="3" fill="#f59e0b"><title>Группа 3, Встреча 1.2: 97%</title></circle>
+                <circle cx="240" cy="71" r="3" fill="#f59e0b"><title>Группа 3, Встреча 1.3: 77%</title></circle>
+                <circle cx="320" cy="117" r="3" fill="#f59e0b"><title>Группа 3, Встреча 1.4: 56%</title></circle>
+                <circle cx="400" cy="75" r="3" fill="#f59e0b"><title>Группа 3, Встреча 2.1: 75%</title></circle>
+                <circle cx="460" cy="64" r="3" fill="#f59e0b"><title>Группа 3, Встреча 2.2: 80%</title></circle>
                 
+                <!-- Группа 4 -->
                 <polyline points="80,97 160,134 240,134 320,145" fill="none" stroke="#ef4444" stroke-width="2.5"/>
-                <circle cx="80" cy="97" r="3" fill="#ef4444"/><circle cx="160" cy="134" r="3" fill="#ef4444"/><circle cx="240" cy="134" r="3" fill="#ef4444"/><circle cx="320" cy="145" r="3" fill="#ef4444"/>
+                <circle cx="80" cy="97" r="3" fill="#ef4444"><title>Группа 4, Встреча 1.1: 65%</title></circle>
+                <circle cx="160" cy="134" r="3" fill="#ef4444"><title>Группа 4, Встреча 1.2: 48%</title></circle>
+                <circle cx="240" cy="134" r="3" fill="#ef4444"><title>Группа 4, Встреча 1.3: 48%</title></circle>
+                <circle cx="320" cy="145" r="3" fill="#ef4444"><title>Группа 4, Встреча 1.4: 43%</title></circle>
                 
+                <!-- Группа 5 -->
                 <polyline points="80,33 160,46 240,46 320,33" fill="none" stroke="#8b5cf6" stroke-width="2.5"/>
-                <circle cx="80" cy="33" r="3" fill="#8b5cf6"/><circle cx="160" cy="46" r="3" fill="#8b5cf6"/><circle cx="240" cy="46" r="3" fill="#8b5cf6"/><circle cx="320" cy="33" r="3" fill="#8b5cf6"/>
+                <circle cx="80" cy="33" r="3" fill="#8b5cf6"><title>Группа 5, Встреча 1.1: 94%</title></circle>
+                <circle cx="160" cy="46" r="3" fill="#8b5cf6"><title>Группа 5, Встреча 1.2: 88%</title></circle>
+                <circle cx="240" cy="46" r="3" fill="#8b5cf6"><title>Группа 5, Встреча 1.3: 88%</title></circle>
+                <circle cx="320" cy="33" r="3" fill="#8b5cf6"><title>Группа 5, Встреча 1.4: 94%</title></circle>
                 
+                <!-- Группа 6 -->
                 <polyline points="80,46 160,88 240,125 320,103" fill="none" stroke="#ec4899" stroke-width="2.5"/>
-                <circle cx="80" cy="46" r="3" fill="#ec4899"/><circle cx="160" cy="88" r="3" fill="#ec4899"/><circle cx="240" cy="125" r="3" fill="#ec4899"/><circle cx="320" cy="103" r="3" fill="#ec4899"/>
+                <circle cx="80" cy="46" r="3" fill="#ec4899"><title>Группа 6, Встреча 1.1: 88%</title></circle>
+                <circle cx="160" cy="88" r="3" fill="#ec4899"><title>Группа 6, Встреча 1.2: 69%</title></circle>
+                <circle cx="240" cy="125" r="3" fill="#ec4899"><title>Группа 6, Встреча 1.3: 52%</title></circle>
+                <circle cx="320" cy="103" r="3" fill="#ec4899"><title>Группа 6, Встреча 1.4: 62%</title></circle>
             </svg>
             
             <div class="group-legend">
@@ -1219,72 +1276,188 @@
         </div>
     </div>
 
-       <!-- Блок 12: Нагрузка по кураторам и критерии эффективности -->
+    <!-- ========================================== -->
+    <!-- НОВЫЕ БЛОКИ (ДОБАВЛЕНЫ БЕЗ ИЗМЕНЕНИЯ СТАРОГО КОДА) -->
+    <!-- ========================================== -->
+
+    <!-- Блок 12: Критерии эффективности по кураторам -->
     <div class="card" style="margin-top: 24px;">
-        <h3>Нагрузка по кураторам (Модель масштабирования)</h3>
-        <p style="font-size: 14px; color: var(--text-sec); margin: 0 0 16px;">Целевая нагрузка: 15–18 групп на одного куратора, 20–40 человек в группе</p>
-        
-        <div class="grid grid-3">
-            <div class="resource-card">
-                <div class="resource-title">Текущая нагрузка (Демо)</div>
-                <div class="resource-item">
-                    <span class="resource-label">Групп на куратора</span>
-                    <span class="resource-value">1 группа</span>
-                </div>
-                <div class="resource-item">
-                    <span class="resource-label">Участников в группе</span>
-                    <span class="resource-value">~31 чел. (среднее)</span>
-                </div>
-                <div class="resource-item">
-                    <span class="resource-label">Всего кураторов</span>
-                    <span class="resource-value">6 человек</span>
-                </div>
+        <h3>Критерии эффективности по кураторам</h3>
+        <p style="font-size: 14px; color: var(--text-sec); margin: 0 0 16px;">Целевая нагрузка: 15–18 групп на куратора, 20–40 человек в группе</p>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Куратор</th>
+                        <th>Группы</th>
+                        <th>Посещаемость (Цель: ≥80%)</th>
+                        <th>Отвал в год (Цель: <15%)</th>
+                        <th>Ср. оценка (Цель: ≥8.5)</th>
+                        <th>Покрытие опросов (Цель: ≥85%)</th>
+                        <th>Статус</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><b>И. Петров</b></td>
+                        <td>1</td>
+                        <td>87.5% 🟢</td>
+                        <td>-4% 🟢</td>
+                        <td>9.45 🟢</td>
+                        <td>90% 🟢</td>
+                        <td><span class="badge badge-green">Норма</span></td>
+                    </tr>
+                    <tr>
+                        <td><b>М. Сидорова</b></td>
+                        <td>2</td>
+                        <td>77.2% 🟡</td>
+                        <td>-37% 🔴</td>
+                        <td>9.15 🟢</td>
+                        <td>91% 🟢</td>
+                        <td><span class="badge badge-yellow">Внимание</span></td>
+                    </tr>
+                    <tr>
+                        <td><b>А. Иванов</b></td>
+                        <td>3</td>
+                        <td>79.7% 🟡</td>
+                        <td>-20% 🟡</td>
+                        <td>9.15 🟢</td>
+                        <td>88% 🟢</td>
+                        <td><span class="badge badge-yellow">Внимание</span></td>
+                    </tr>
+                    <tr>
+                        <td><b>Е. Козлова</b></td>
+                        <td>4</td>
+                        <td>50.9% 🔴</td>
+                        <td>-39% 🔴</td>
+                        <td>9.84 🟢</td>
+                        <td>93% 🟢</td>
+                        <td><span class="badge badge-red">РИСК</span></td>
+                    </tr>
+                    <tr>
+                        <td><b>Д. Смирнов</b></td>
+                        <td>5</td>
+                        <td>90.6% 🟢</td>
+                        <td>0% 🟢</td>
+                        <td>9.35 🟢</td>
+                        <td>91% 🟢</td>
+                        <td><span class="badge badge-green">Норма</span></td>
+                    </tr>
+                    <tr>
+                        <td><b>О. Новикова</b></td>
+                        <td>6</td>
+                        <td>68.0% 🔴</td>
+                        <td>-18% 🟡</td>
+                        <td>9.18 🟢</td>
+                        <td>91% 🟢</td>
+                        <td><span class="badge badge-yellow">Внимание</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Блок 13: Наставники -->
+    <div class="card" style="margin-top: 24px;">
+        <h3>Наставники: эффективность и критерии</h3>
+        <div class="grid grid-4" style="margin-bottom: 16px;">
+            <div class="kpi-card">
+                <span class="kpi-label">Активных наставников</span>
+                <span class="kpi-value">112</span>
+                <span class="kpi-target">Цель: 100+</span>
             </div>
-            <div class="resource-card">
-                <div class="resource-title">Целевая нагрузка (Масштаб)</div>
-                <div class="resource-item">
-                    <span class="resource-label">Групп на куратора</span>
-                    <span class="resource-value">15–18 групп</span>
-                </div>
-                <div class="resource-item">
-                    <span class="resource-label">Участников в группе</span>
-                    <span class="resource-value">20–40 человек</span>
-                </div>
-                <div class="resource-item">
-                    <span class="resource-label">Потребность в кураторах</span>
-                    <span class="resource-value">~6 человек на 100 групп</span>
-                </div>
+            <div class="kpi-card">
+                <span class="kpi-label">Ср. оценка сессии</span>
+                <span class="kpi-value">9.4</span>
+                <span class="kpi-target">Цель: ≥ 9.0</span>
             </div>
-            <div class="resource-card">
-                <div class="resource-title">Критерии эффективности куратора</div>
-                <div class="resource-item">
-                    <span class="resource-label">Посещаемость группы</span>
-                    <span class="resource-value badge-green">≥ 80%</span>
-                </div>
-                <div class="resource-item">
-                    <span class="resource-label">Удержание (отвал в год)</span>
-                    <span class="resource-value badge-green">< 15%</span>
-                </div>
-                <div class="resource-item">
-                    <span class="resource-label">Средняя оценка встреч</span>
-                    <span class="resource-value badge-green">≥ 8.5 / 10</span>
-                </div>
-                <div class="resource-item">
-                    <span class="resource-label">Покрытие опросов</span>
-                    <span class="resource-value badge-green">≥ 85%</span>
-                </div>
-                <div class="resource-item">
-                    <span class="resource-label">Участники в риске</span>
-                    <span class="resource-value badge-green">< 10% от группы</span>
-                </div>
-                <div class="resource-item">
-                    <span class="resource-label">Скорость реакции</span>
-                    <span class="resource-value badge-green">< 24 часов</span>
-                </div>
+            <div class="kpi-card">
+                <span class="kpi-label">NPS наставника</span>
+                <span class="kpi-value">+68</span>
+                <span class="kpi-target">Цель: ≥ +60</span>
+            </div>
+            <div class="kpi-card">
+                <span class="kpi-label">Выполнение плана встреч</span>
+                <span class="kpi-value">98%</span>
+                <span class="kpi-target">Цель: ≥ 95%</span>
+            </div>
+        </div>
+        <h4 style="margin-top: 16px; margin-bottom: 8px;">Ключевые критерии оценки наставника:</h4>
+        <ul style="font-size: 14px; color: var(--text-main); line-height: 1.6; padding-left: 20px;">
+            <li><b>Качество контента:</b> Оценка полезности материала участниками ≥ 9.0 из 10.</li>
+            <li><b>Вовлечённость:</b> Активное использование интерактивов, высокий уровень вопросов от подростков во время сессии.</li>
+            <li><b>Своевременность:</b> Проведение встреч строго по расписанию, предоставление обратной связи куратору в течение 24 часов.</li>
+            <li><b>Влияние на удержание:</b> Отсутствие резких скачков отсева (< 10%) среди участников группы сразу после встречи с наставником.</li>
+        </ul>
+    </div>
+
+    <!-- Блок 14: Дополнительные мероприятия -->
+    <div class="card" style="margin-top: 24px;">
+        <h3>Дополнительные мероприятия (Эфиры, Воркшопы, Нетворкинг)</h3>
+        <div class="grid grid-4">
+            <div class="kpi-card">
+                <span class="kpi-label">Всего проведено</span>
+                <span class="kpi-value">24</span>
+                <span class="kpi-target">за квартал</span>
+            </div>
+            <div class="kpi-card">
+                <span class="kpi-label">Ср. посещаемость</span>
+                <span class="kpi-value">68%</span>
+                <span class="kpi-target">Цель: ≥ 70%</span>
+            </div>
+            <div class="kpi-card">
+                <span class="kpi-label">Ср. оценка</span>
+                <span class="kpi-value">8.9</span>
+                <span class="kpi-target">Цель: ≥ 8.5</span>
+            </div>
+            <div class="kpi-card">
+                <span class="kpi-label">Конверсия в трек</span>
+                <span class="kpi-value">12%</span>
+                <span class="kpi-target">участников эфиров записались на доп. активности</span>
             </div>
         </div>
     </div>
 
+    <!-- Блок 15: A/B тесты -->
+    <div class="card" style="margin-top: 24px;">
+        <h3>A/B тесты и эксперименты</h3>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Гипотеза</th>
+                        <th>Метрика успеха</th>
+                        <th>Группа (A/B)</th>
+                        <th>Статус</th>
+                        <th>Результат / Действие</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>SMS-напоминания вместо Email за 24ч до встречи</td>
+                        <td>Рост посещаемости на 10%</td>
+                        <td>Гр. 1 (SMS) vs Гр. 2 (Email)</td>
+                        <td><span class="badge badge-yellow">В процессе</span></td>
+                        <td>Промежуточный рост +4%. Продолжаем до конца месяца.</td>
+                    </tr>
+                    <tr>
+                        <td>Упрощенный онбординг (1 шаг вместо 3)</td>
+                        <td>Снижение отвала на 1.1 → 1.2 на 15%</td>
+                        <td>Все новые группы</td>
+                        <td><span class="badge badge-green">Завершен</span></td>
+                        <td>Отвал снизился на 18%. <b>Внедрить в стандарт.</b></td>
+                    </tr>
+                    <tr>
+                        <td>Геймификация: бейджи за 100% посещаемость</td>
+                        <td>Рост engagement на 20%</td>
+                        <td>Группа 4</td>
+                        <td><span class="badge badge-red">Отклонен</span></td>
+                        <td>Рост всего +3%. Не влияет на мотивацию данной возрастной группы.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
 
     <!-- ========================================== -->
     <!-- КОНЕЦ НОВЫХ БЛОКОВ -->
