@@ -483,6 +483,165 @@
             height: 0;
             border-top: 2px dashed var(--danger);
         }
+
+        /* ============================================ */
+        /* АДАПТАЦИЯ ДЛЯ ПЛАНШЕТОВ (до 1024px) */
+        /* ============================================ */
+        @media (max-width: 1024px) {
+            body { padding: 16px; }
+            .dashboard-container { padding: 24px; }
+            h1 { font-size: 22px; }
+            h3 { font-size: 15px; }
+            .greeting { font-size: 16px; }
+            .kpi-value { font-size: 22px; }
+            .stat-value { font-size: 24px; }
+            .line-chart-svg { height: 260px; }
+        }
+
+        /* ============================================ */
+        /* АДАПТАЦИЯ ДЛЯ БОЛЬШИХ ТЕЛЕФОНОВ (до 768px) */
+        /* ============================================ */
+        @media (max-width: 768px) {
+            body { padding: 12px; }
+            .dashboard-container { padding: 16px; border-radius: 12px; }
+            
+            /* Header */
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+            header button {
+                width: 100%;
+                padding: 10px !important;
+            }
+            
+            /* Заголовки */
+            h1 { font-size: 20px; }
+            h2 { font-size: 18px; }
+            h3 { font-size: 14px; letter-spacing: 0.3px; }
+            h4 { font-size: 13px; }
+            .greeting { font-size: 14px; margin-bottom: 16px; }
+            
+            /* Сетки */
+            .grid { gap: 12px; margin-bottom: 16px; }
+            .grid-2 { grid-template-columns: 1fr; }
+            .grid-3 { grid-template-columns: 1fr; }
+            .grid-4 { grid-template-columns: repeat(2, 1fr); }
+            
+            /* Карточки */
+            .card { padding: 16px; border-radius: 10px; }
+            .kpi-card { padding: 12px; }
+            .kpi-value { font-size: 20px; }
+            .kpi-label { font-size: 12px; }
+            .kpi-target { font-size: 11px; }
+            .stat-value { font-size: 22px; }
+            .stat-desc { font-size: 13px; }
+            
+            /* Tooltips: на мобильных отключаем (не работает) */
+            .kpi-card::after,
+            .kpi-card::before { display: none; }
+            .kpi-card:hover { transform: none; }
+            
+            /* Таблицы */
+            table { font-size: 13px; }
+            th, td { padding: 8px 10px; }
+            th { font-size: 11px; }
+            
+            /* Календарь */
+            .calendar-day { padding: 4px; font-size: 10px; }
+            .calendar-day-name { font-size: 10px; padding: 4px; }
+            .calendar-event { font-size: 8px; padding: 1px 2px; }
+            
+            /* Ближайшие мероприятия */
+            .upcoming-event { padding: 12px; }
+            .event-title { font-size: 13px; }
+            .event-details { font-size: 12px; }
+            
+            /* Динамика */
+            .dynamics-wrapper { gap: 12px; }
+            .dynamics-card { padding: 16px; }
+            .line-chart-svg { height: 240px; }
+            .group-legend { grid-template-columns: repeat(2, 1fr); gap: 6px; }
+            .group-legend-item { font-size: 11px; }
+            
+            /* Engagement */
+            .engagement-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+            .engagement-item { padding: 12px; }
+            .engagement-value { font-size: 20px; }
+            
+            /* Юнит-экономика */
+            .kpi-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+            .chart-card { padding: 12px; }
+            .data-table { font-size: 11px; }
+            .data-table th, .data-table td { padding: 6px 8px; }
+            
+            /* Ресурсы */
+            .resource-card { padding: 12px; }
+            .resource-title { font-size: 13px; }
+            .resource-label, .resource-value { font-size: 12px; }
+            
+            /* Списки задач */
+            ul.task-list li {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+            .task-title { font-size: 14px; }
+            .task-meta { font-size: 11px; }
+            
+            /* Графики сравнения */
+            .chart-label { width: 60px; font-size: 12px; }
+        }
+
+        /* ============================================ */
+        /* АДАПТАЦИЯ ДЛЯ МАЛЕНЬКИХ ТЕЛЕФОНОВ (до 480px) */
+        /* ============================================ */
+        @media (max-width: 480px) {
+            body { padding: 8px; }
+            .dashboard-container { padding: 12px; border-radius: 8px; }
+            
+            h1 { font-size: 18px; }
+            h3 { font-size: 13px; }
+            .greeting { font-size: 13px; }
+            
+            /* Все сетки в 1 колонку */
+            .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+            
+            /* KPI */
+            .kpi-value { font-size: 18px; }
+            .kpi-label { font-size: 11px; }
+            .stat-value { font-size: 20px; }
+            
+            /* Календарь - очень компактный */
+            .calendar-day { padding: 2px; font-size: 9px; }
+            .calendar-day-name { font-size: 9px; padding: 2px; }
+            .calendar-event { font-size: 7px; padding: 1px; word-break: break-word; }
+            
+            /* Engagement */
+            .engagement-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+            .engagement-item { padding: 10px; }
+            .engagement-value { font-size: 18px; }
+            .engagement-label { font-size: 11px; }
+            
+            /* Динамика */
+            .line-chart-svg { height: 220px; }
+            .group-legend { grid-template-columns: 1fr 1fr; }
+            
+            /* Юнит-экономика */
+            .kpi-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+            .kpi-icon { width: 28px; height: 28px; font-size: 14px; }
+            .data-table { font-size: 10px; }
+            .data-table th, .data-table td { padding: 5px 6px; }
+            
+            /* Ресурсы */
+            .resource-item { flex-direction: column; gap: 2px; }
+            .resource-label { font-size: 11px; }
+            .resource-value { font-size: 12px; }
+            
+            /* Бейджи */
+            .badge { font-size: 10px; padding: 3px 6px; }
+        }
     </style>
 </head>
 <body>
@@ -520,7 +679,7 @@
         </div>
     </div>
 
-    <!-- Блок 2: Ключевые показатели (с tooltips) -->
+    <!-- Блок 2: Ключевые показатели -->
     <h3>Ключевые показатели</h3>
     <div class="grid grid-4" style="margin-bottom: 24px;">
         <div class="kpi-card" data-tooltip="Посещаемость — процент участников, пришедших на встречи, от численности группы на дату встречи. Формула: attended / group_size × 100">
@@ -640,13 +799,13 @@
         </div>
     </div>
 
-    <!-- Блок 4: Динамика — 2 колонки, линейные графики по группам с целевой линией -->
+    <!-- Блок 4: Динамика -->
     <div class="dynamics-wrapper">
         <div class="dynamics-card">
             <h3>Динамика размера группы (удержание)</h3>
-            <p style="font-size: 13px; color: var(--text-sec); margin: 0 0 12px;">Численность участников по группам и встречам. Цель: 95% </p>
+            <p style="font-size: 13px; color: var(--text-sec); margin: 0 0 12px;">Численность участников по группам и встречам. Цель: 35 участников</p>
             
-            <svg class="line-chart-svg" viewBox="0 0 500 280" preserveAspectRatio="none">
+            <svg class="line-chart-svg" viewBox="0 0 500 280" preserveAspectRatio="xMidYMid meet">
                 <line x1="40" y1="20" x2="40" y2="240" stroke="#e5e7eb" stroke-width="1"/>
                 <line x1="40" y1="240" x2="480" y2="240" stroke="#e5e7eb" stroke-width="1"/>
                 <line x1="40" y1="185" x2="480" y2="185" stroke="#f3f4f6" stroke-width="1" stroke-dasharray="2,2"/>
@@ -667,9 +826,8 @@
                 <text x="400" y="258" font-size="10" fill="#6b7280" text-anchor="middle">2.1</text>
                 <text x="460" y="258" font-size="10" fill="#6b7280" text-anchor="middle">2.2</text>
                 
-                <!-- Цель: 35 чел. Y = 240 - (35 * 220/60) ≈ 240 - 128.33 ≈ 112 -->
-                <line x1="40" y1="83" x2="480" y2="83" stroke="#ef4444" stroke-width="2" stroke-dasharray="6,4"/>
-                <text x="485" y="116" font-size="10" fill="#ef4444" font-weight="600">Цель: 95%</text>
+                <line x1="40" y1="112" x2="480" y2="112" stroke="#ef4444" stroke-width="2" stroke-dasharray="6,4"/>
+                <text x="485" y="116" font-size="10" fill="#ef4444" font-weight="600">Цель: 35 чел</text>
                 
                 <polyline points="80,148 160,148 240,144 320,144 400,163 460,166" fill="none" stroke="#2563eb" stroke-width="2.5"/>
                 <circle cx="80" cy="148" r="3" fill="#2563eb"><title>Группа 1, Встреча 1.1: 25 чел</title></circle>
@@ -722,7 +880,7 @@
             </div>
             <div class="target-legend">
                 <span class="target-line-sample"></span>
-                <span>Целевой уровень удержания: 95% </span>
+                <span>Целевой уровень удержания: 35 участников</span>
             </div>
         </div>
 
@@ -730,7 +888,7 @@
             <h3>Динамика посещаемости (вовлечённость)</h3>
             <p style="font-size: 13px; color: var(--text-sec); margin: 0 0 12px;">Явка участников по группам и встречам. Цель: 95%</p>
             
-            <svg class="line-chart-svg" viewBox="0 0 500 280" preserveAspectRatio="none">
+            <svg class="line-chart-svg" viewBox="0 0 500 280" preserveAspectRatio="xMidYMid meet">
                 <line x1="40" y1="20" x2="40" y2="240" stroke="#e5e7eb" stroke-width="1"/>
                 <line x1="40" y1="240" x2="480" y2="240" stroke="#e5e7eb" stroke-width="1"/>
                 <line x1="40" y1="185" x2="480" y2="185" stroke="#f3f4f6" stroke-width="1" stroke-dasharray="2,2"/>
@@ -1213,10 +1371,10 @@
             </div>
             <div class="resource-card">
                 <div class="resource-title">Инфраструктура</div>
-                <div class="resource-item"><span class="resource-label">Площадки в Москве</span><span class="resource-value">1 коворкинг</span></div>
+                <div class="resource-item"><span class="resource-label">Площадки в Москве</span><span class="resource-value">3 коворкинга</span></div>
                 <div class="resource-item"><span class="resource-label">Онлайн-платформа</span><span class="resource-value">LMS + Zoom</span></div>
                 <div class="resource-item"><span class="resource-label">Региональные партнеры</span><span class="resource-value">12 организаций</span></div>
-                <div class="resource-item"><span class="resource-label">Оборудование</span><span class="resource-value">Ноутбуки × 3</span></div>
+                <div class="resource-item"><span class="resource-label">Оборудование</span><span class="resource-value">Ноутбуки × 50</span></div>
             </div>
         </div>
 
