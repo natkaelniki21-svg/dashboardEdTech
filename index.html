@@ -644,7 +644,7 @@
     <div class="dynamics-wrapper">
         <div class="dynamics-card">
             <h3>Динамика размера группы (удержание)</h3>
-            <p style="font-size: 13px; color: var(--text-sec); margin: 0 0 12px;">Численность участников по группам и встречам. Цель: 95% от старта</p>
+            <p style="font-size: 13px; color: var(--text-sec); margin: 0 0 12px;">Численность участников по группам и встречам. Цель: 35 участников</p>
             
             <svg class="line-chart-svg" viewBox="0 0 500 280" preserveAspectRatio="none">
                 <line x1="40" y1="20" x2="40" y2="240" stroke="#e5e7eb" stroke-width="1"/>
@@ -667,8 +667,9 @@
                 <text x="400" y="258" font-size="10" fill="#6b7280" text-anchor="middle">2.1</text>
                 <text x="460" y="258" font-size="10" fill="#6b7280" text-anchor="middle">2.2</text>
                 
-                <line x1="40" y1="83" x2="480" y2="83" stroke="#ef4444" stroke-width="2" stroke-dasharray="6,4"/>
-                <text x="485" y="87" font-size="10" fill="#ef4444" font-weight="600">Цель: ~43 чел</text>
+                <!-- Цель: 35 чел. Y = 240 - (35 * 220/60) ≈ 240 - 128.33 ≈ 112 -->
+                <line x1="40" y1="112" x2="480" y2="112" stroke="#ef4444" stroke-width="2" stroke-dasharray="6,4"/>
+                <text x="485" y="116" font-size="10" fill="#ef4444" font-weight="600">Цель: 35 чел</text>
                 
                 <polyline points="80,148 160,148 240,144 320,144 400,163 460,166" fill="none" stroke="#2563eb" stroke-width="2.5"/>
                 <circle cx="80" cy="148" r="3" fill="#2563eb"><title>Группа 1, Встреча 1.1: 25 чел</title></circle>
@@ -721,7 +722,7 @@
             </div>
             <div class="target-legend">
                 <span class="target-line-sample"></span>
-                <span>Целевой уровень удержания: 95% от старта группы</span>
+                <span>Целевой уровень удержания: 35 участников</span>
             </div>
         </div>
 
@@ -1205,6 +1206,8 @@
                 <div class="resource-title">Человеческие ресурсы</div>
                 <div class="resource-item"><span class="resource-label">Штат отдела</span><span class="resource-value">8 человек</span></div>
                 <div class="resource-item"><span class="resource-label">Кураторы</span><span class="resource-value">6 (1 на группу)</span></div>
+                <div class="resource-item"><span class="resource-label">Операционный менеджер</span><span class="resource-value">1 чел.</span></div>
+                <div class="resource-item"><span class="resource-label">Методолог</span><span class="resource-value">1 чел.</span></div>
                 <div class="resource-item"><span class="resource-label">Наставники</span><span class="resource-value">100+ предпринимателей</span></div>
                 <div class="resource-item"><span class="resource-label">Волонтеры</span><span class="resource-value">25 человек</span></div>
             </div>
@@ -1263,11 +1266,7 @@
         </div>
     </div>
 
-    <!-- ========================================== -->
-    <!-- ОБНОВЛЕННЫЕ БЛОКИ (БЕЗ ИЗМЕНЕНИЯ СТАРОГО КОДА) -->
-    <!-- ========================================== -->
-
-    <!-- Блок 12: Критерии эффективности по кураторам (Добавлен столбец "Участники") -->
+    <!-- Блок 12: Критерии эффективности по кураторам -->
     <div class="card" style="margin-top: 24px;">
         <h3>Критерии эффективности по кураторам</h3>
         <p style="font-size: 14px; color: var(--text-sec); margin: 0 0 16px;">Целевая нагрузка: 15–18 групп на куратора, 20–40 человек в группе</p>
@@ -1351,7 +1350,7 @@
         </div>
     </div>
 
-    <!-- Блок 13: Наставники (Добавлены tooltips и критерии как показатели) -->
+    <!-- Блок 13: Наставники -->
     <div class="card" style="margin-top: 24px;">
         <h3>Наставники: эффективность и критерии</h3>
         <div class="grid grid-4" style="margin-bottom: 16px;">
@@ -1402,7 +1401,7 @@
         </div>
     </div>
 
-    <!-- Блок 14: Дополнительные мероприятия (Добавлены tooltips) -->
+    <!-- Блок 14: Дополнительные мероприятия -->
     <div class="card" style="margin-top: 24px;">
         <h3>Дополнительные мероприятия (Эфиры, Воркшопы, Нетворкинг)</h3>
         <div class="grid grid-4">
@@ -1470,11 +1469,7 @@
         </div>
     </div>
 
-    <!-- ========================================== -->
-    <!-- КОНЕЦ ОБНОВЛЕННЫХ БЛОКОВ -->
-    <!-- ========================================== -->
-
-    <!-- Футер / Доп информация -->
+    <!-- Футер -->
     <div class="grid grid-3" style="margin-top: 24px;">
         <div class="card">
             <h3>Качество данных</h3>
